@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ghana Music Awards 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+/* ===== Global ===== */
+body{
+    margin:0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom,#1a1a1a,#111);
+    color:white;
+    text-align:center;
+}
+h1{
+    background:linear-gradient(90deg,#FFD700,#FFB700);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    font-size:3em;
+    padding:20px 0;
+    margin:0;
+    letter-spacing:2px;
+}
+h2{
+    margin:30px 0 20px 0;
+    font-size:2em;
+    color:#FFD700;
+    text-shadow: 1px 1px 4px #000;
+}
+/* ===== Container ===== */
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    padding:20px;
+}
+/* ===== Card ===== */
+.card{
+    background:#1e1e1e;
+    width:260px;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(255,215,0,0.6);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px rgba(255,215,0,0.9);
+}
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:12px;
+    border:2px solid #FFD700;
+}
+/* ===== Buttons ===== */
+button,input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    font-weight:bold;
+    font-size:1em;
+}
+button{
+    background:linear-gradient(90deg,#FFD700,#FFB700);
+    border:none;
+    cursor:pointer;
+    color:#111;
+    transition:0.3s;
+}
+button:hover{
+    background:linear-gradient(90deg,#FFB700,#FFD700);
+}
+/* ===== Admin Login ===== */
+.admin-login{
+    background:#1e1e1e;
+    padding:25px;
+    width:350px;
+    margin:40px auto;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(255,215,0,0.5);
+}
+.admin-login input{
+    background:#111;
+    border:2px solid #FFD700;
+    color:white;
+}
+.admin-login button{
+    margin-top:15px;
+}
+/* ===== Admin Panel ===== */
+.admin{
+    display:none;
+    margin-top:50px;
+}
+table{
+    width:85%;
+    margin:auto;
+    border-collapse:collapse;
+    margin-bottom:30px;
+}
+th,td{
+    padding:12px;
+    border:2px solid #444;
+}
+th{
+    background:#FFD700;
+    color:#111;
+    font-size:1.1em;
+}
+.logout{
+    background:red;
+    color:white;
+    width:120px;
+    margin-bottom:40px;
+}
+@media(max-width:700px){
+    .container{flex-direction:column;align-items:center;}
+    .card{width:90%;}
+}
+</style>
+</head>
+<body>
+
+<h1>🏆 GHANA MUSIC AWARDS 2026</h1>
+<p style="color:#FFD700;font-size:1.2em;">1 Vote = 1 GHS</p>
+
+<!-- ================= CATEGORY: Best Artist ================= -->
+<h2>🏅 Best Artist</h2>
+<div class="container" id="category1">
+<div class="card">
+<img src="GAMMER .jpeg">
+<h3>Gammer</h3>
+<button onclick="vote('Gammer',1)">Vote Now</button>
+</div>
+<div class="card">
+<img src="WhatsApp Image 2026-01-15 at 8.05.14 PM.jpeg">
+<h3>The Biggest</h3>
+<button onclick="vote('The Biggest',2)">Vote Now</button>
+</div>
+<div class="card">
+<img src="IMG_1496.JPG">
+<h3>Nasty Bwoy</h3>
+<button onclick="vote('Nasty Bwoy',3)">Vote Now</button>
+</div>
+</div>
+
+<!-- ================= CATEGORY: Song of the Year ================= -->
+<h2>🎵 Song of the Year</h2>
+<div class="container" id="category2">
+<div class="card">
+<img src="https://via.placeholder.com/300x300?text=Song+1">
+<h3>Song One</h3>
+<button onclick="vote('Song of the Year','Song One',1)">Vote Now</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/300x300?text=Song+2">
+<h3>Song Two</h3>
+<button onclick="vote('Song of the Year','Song Two',2)">Vote Now</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/300x300?text=Song+3">
+<h3>Song Three</h3>
+<button onclick="vote('Song of the Year','Song Three',3)">Vote Now</button>
+</div>
+</div>
+
+<!-- ================= CATEGORY: Best New Artist ================= -->
+<h2>🌟 Best New Artist</h2>
+<div class="container" id="category3">
+<div class="card">
+<img src="https://via.placeholder.com/300x300?text=New+Artist+1">
+<h3>New Artist One</h3>
+<button onclick="vote('Best New Artist','New Artist One',1)">Vote Now</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/300x300?text=New+Artist+2">
+<h3>New Artist Two</h3>
+<button onclick="vote('Best New Artist','New Artist Two',2)">Vote Now</button>
+</div>
+</div>
+
+<!-- ================= ADMIN LOGIN ================= -->
+<div class="admin-login" id="loginBox">
+<h2>🔐 Admin Login</h2>
+<input type="text" id="adminUser" placeholder="Username">
+<input type="password" id="adminPass" placeholder="Password">
+<button onclick="adminLogin()">Login</button>
+</div>
+
+<!-- ================= ADMIN DASHBOARD ================= -->
+<div class="admin" id="adminPanel">
+<h1>📊 ADMIN LEADERBOARD</h1>
+<div id="allLeaderboards"></div>
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<script>
+// Votes storage
+let votes = {
+    "Best Artist": {"Gammer":0,"The Biggest":0,"Nasty Bwoy":0},
+    "Song of the Year":{"Song One":0,"Song Two":0,"Song Three":0},
+    "Best New Artist":{"New Artist One":0,"New Artist Two":0}
+};
+
+function updateLeaderboards(){
+    let container=document.getElementById("allLeaderboards");
+    container.innerHTML="";
+    for(let category in votes){
+        let data=[];
+        for(let artist in votes[category]){
+            data.push({name:artist,votes:votes[category][artist]});
+        }
+        data.sort((a,b)=>b.votes-a.votes);
+        let html="<h2>"+category+"</h2><table><tr><th>Rank</th><th>Artist/Song</th><th>Votes</th></tr>";
+        data.forEach((item,index)=>{html+="<tr><td>"+(index+1)+"</td><td>"+item.name+"</td><td>"+item.votes+"</td></tr>";});
+        html+="</table>";
+        container.innerHTML+=html;
+    }
+}
+
+function vote(category,artist,id){
+    let count=prompt("How many votes do you want to cast for "+artist+"? (1 Vote = 1 GHS)");
+    if(!count||isNaN(count)||count<=0){alert("Enter a valid number of votes");return;}
+    let autoEmail="voter"+Math.floor(Math.random()*1000000)+"@ghanaawards.com";
+    let amount=count*100;
+
+    let handler=PaystackPop.setup({
+        key:"pk_live_19c23d4809beb2c272365eb1d0d22d3e8cd7fd9f",
+        email:autoEmail,
+        amount:amount,
+        currency:"GHS",
+        ref:"vote_"+Math.floor(Math.random()*1000000000),
+        metadata:{custom_fields:[{display_name:"Category",variable_name:"category",value:category},{display_name:"Artist",variable_name:"artist",value:artist},{display_name:"Votes",variable_name:"votes",value:count}]},
+        callback:function(response){
+            alert("Payment Successful! "+count+" votes added to "+artist+" ("+category+")");
+            votes[category][artist]+=parseInt(count);
+            updateLeaderboards();
+        },
+        onClose:function(){alert("Transaction cancelled");}
+    });
+    handler.openIframe();
+}
+
+function adminLogin(){
+    let user=document.getElementById("adminUser").value;
+    let pass=document.getElementById("adminPass").value;
+    if(user==="admin"&&pass==="1234"){
+        document.getElementById("loginBox").style.display="none";
+        document.getElementById("adminPanel").style.display="block";
+        updateLeaderboards();
+    }else{alert("Invalid Login");}
+}
+
+function logout(){
+    document.getElementById("loginBox").style.display="block";
+    document.getElementById("adminPanel").style.display="none";
+}
+</script>
+</body>
+</html>
